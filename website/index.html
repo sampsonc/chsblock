@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Blockchain - Learn Cryptocurrency & Blockchain Technology</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-link"></i>
+                <span>Educational Blockchain</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#learn" class="nav-link">Learn</a>
+                <a href="#simulator" class="nav-link">Simulator</a>
+                <a href="#docs" class="nav-link">Docs</a>
+                <a href="#download" class="nav-link">Download</a>
+            </div>
+            <button class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Learn Blockchain Technology<br><span class="accent">From the Ground Up</span></h1>
+                <p class="hero-description">
+                    Master cryptocurrency, mining, consensus, and blockchain technology through hands-on experience
+                    with a complete, from-scratch blockchain implementation.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#simulator" class="btn btn-primary">
+                        <i class="fas fa-play"></i>
+                        Start Learning
+                    </a>
+                    <a href="#download" class="btn btn-secondary">
+                        <i class="fab fa-github"></i>
+                        View on GitHub
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Learning Phases</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">15K+</span>
+                        <span class="stat-label">Lines of Code</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">75+</span>
+                        <span class="stat-label">Educational Tests</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="blockchain-animation">
+                    <div class="block" id="genesis-block">
+                        <div class="block-header">Genesis Block</div>
+                        <div class="block-content">
+                            <div class="hash">0000abc...</div>
+                        </div>
+                    </div>
+                    <div class="chain-link"></div>
+                    <div class="block mining" id="block-1">
+                        <div class="block-header">Block #1</div>
+                        <div class="block-content">
+                            <div class="hash">0000def...</div>
+                            <div class="mining-indicator">
+                                <i class="fas fa-pickaxe"></i>
+                                Mining...
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chain-link"></div>
+                    <div class="block future" id="block-2">
+                        <div class="block-header">Block #2</div>
+                        <div class="block-content">
+                            <div class="hash">????...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Complete Blockchain Education</h2>
+            <p class="section-subtitle">Learn every aspect of blockchain technology through interactive experiences</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3>Cryptographic Foundations</h3>
+                    <p>Master SHA-256 hashing, ECDSA signatures, and public-key cryptography with interactive demos.</p>
+                    <a href="#learn" class="feature-link">Learn More →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3>Transaction Systems</h3>
+                    <p>Understand the UTXO model, digital signatures, and how to prevent double-spending attacks.</p>
+                    <a href="#learn" class="feature-link">Learn More →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <h3>Block Structure</h3>
+                    <p>Explore block headers, merkle trees, and proof-of-work mining through hands-on experience.</p>
+                    <a href="#learn" class="feature-link">Learn More →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3>Blockchain Logic</h3>
+                    <p>Learn consensus rules, UTXO management, and how distributed networks reach agreement.</p>
+                    <a href="#learn" class="feature-link">Learn More →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-pickaxe"></i>
+                    </div>
+                    <h3>Mining Systems</h3>
+                    <p>Experience mining competition, difficulty adjustment, and the economics of blockchain security.</p>
+                    <a href="#learn" class="feature-link">Learn More →</a>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <h3>Professional Tools</h3>
+                    <p>Use production-quality CLI tools for wallet management, mining control, and blockchain exploration.</p>
+                    <a href="#download" class="feature-link">Download →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Simulator Preview -->
+    <section id="simulator" class="simulator-preview">
+        <div class="container">
+            <h2 class="section-title">Interactive Blockchain Simulator</h2>
+            <p class="section-subtitle">Experience blockchain concepts in your browser - no installation required</p>
+
+            <div class="simulator-container">
+                <div class="simulator-tabs">
+                    <button class="tab-button active" data-tab="wallet">
+                        <i class="fas fa-wallet"></i>
+                        Wallet
+                    </button>
+                    <button class="tab-button" data-tab="mining">
+                        <i class="fas fa-pickaxe"></i>
+                        Mining
+                    </button>
+                    <button class="tab-button" data-tab="explorer">
+                        <i class="fas fa-search"></i>
+                        Explorer
+                    </button>
+                </div>
+
+                <div class="simulator-content">
+                    <div class="tab-content active" id="wallet-tab">
+                        <div class="wallet-interface">
+                            <div class="wallet-header">
+                                <h3>Digital Wallet</h3>
+                                <span class="balance">1,000 CHScoins</span>
+                            </div>
+                            <div class="wallet-actions">
+                                <button class="btn btn-primary" onclick="openFullSimulator()">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Send Transaction
+                                </button>
+                                <button class="btn btn-secondary" onclick="openFullSimulator()">
+                                    <i class="fas fa-history"></i>
+                                    View History
+                                </button>
+                            </div>
+                            <div class="recent-transactions">
+                                <div class="transaction">
+                                    <div class="tx-info">
+                                        <span class="tx-type received">Received</span>
+                                        <span class="tx-amount">+250 CHS</span>
+                                    </div>
+                                    <div class="tx-details">
+                                        <small>From: 1A1zP1eP5Q... Block #142</small>
+                                    </div>
+                                </div>
+                                <div class="transaction">
+                                    <div class="tx-info">
+                                        <span class="tx-type sent">Sent</span>
+                                        <span class="tx-amount">-50 CHS</span>
+                                    </div>
+                                    <div class="tx-details">
+                                        <small>To: 3J98t1WpE... Block #141</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="mining-tab">
+                        <div class="mining-interface">
+                            <div class="mining-status">
+                                <h3>Mining Status</h3>
+                                <div class="mining-stats">
+                                    <div class="stat">
+                                        <label>Hash Rate:</label>
+                                        <span>1,250 H/s</span>
+                                    </div>
+                                    <div class="stat">
+                                        <label>Difficulty:</label>
+                                        <span>4 (0000...)</span>
+                                    </div>
+                                    <div class="stat">
+                                        <label>Time Mining:</label>
+                                        <span>2m 34s</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary mining-btn" onclick="openFullSimulator()">
+                                    <i class="fas fa-play"></i>
+                                    Start Mining
+                                </button>
+                            </div>
+                            <div class="mining-visualization">
+                                <div class="hash-attempts">
+                                    <div class="attempt">Nonce: 1247 → Hash: a7b3c91d...</div>
+                                    <div class="attempt">Nonce: 1248 → Hash: f2e8a5bc...</div>
+                                    <div class="attempt success">Nonce: 1249 → Hash: 0000a7b3... ✓</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="explorer-tab">
+                        <div class="explorer-interface">
+                            <h3>Blockchain Explorer</h3>
+                            <div class="blockchain-overview">
+                                <div class="chain-stats">
+                                    <div class="stat">
+                                        <label>Height:</label>
+                                        <span>143</span>
+                                    </div>
+                                    <div class="stat">
+                                        <label>Total TX:</label>
+                                        <span>487</span>
+                                    </div>
+                                    <div class="stat">
+                                        <label>Supply:</label>
+                                        <span>7,150 CHS</span>
+                                    </div>
+                                </div>
+                                <div class="recent-blocks">
+                                    <div class="block-item">
+                                        <div class="block-number">#143</div>
+                                        <div class="block-info">
+                                            <div class="block-hash">0000a7b3c91d2e8f...</div>
+                                            <div class="block-meta">3 TX • 2 minutes ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="block-item">
+                                        <div class="block-number">#142</div>
+                                        <div class="block-info">
+                                            <div class="block-hash">0000f2e8a5bc7d91...</div>
+                                            <div class="block-meta">5 TX • 5 minutes ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" onclick="openFullSimulator()">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    Open Full Explorer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="simulator-cta">
+                <h3>Ready to Dive Deeper?</h3>
+                <p>Launch the full interactive simulator to experience complete blockchain functionality</p>
+                <button class="btn btn-large btn-primary" onclick="openFullSimulator()">
+                    <i class="fas fa-rocket"></i>
+                    Launch Full Simulator
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Path -->
+    <section id="learn" class="learning-path">
+        <div class="container">
+            <h2 class="section-title">Structured Learning Path</h2>
+            <p class="section-subtitle">Master blockchain concepts step by step with guided tutorials</p>
+
+            <div class="learning-phases">
+                <div class="phase completed">
+                    <div class="phase-number">1</div>
+                    <div class="phase-content">
+                        <h3>Cryptographic Foundations</h3>
+                        <p>Hash functions, digital signatures, public-key cryptography</p>
+                        <div class="phase-topics">
+                            <span class="topic">SHA-256</span>
+                            <span class="topic">ECDSA</span>
+                            <span class="topic">Key Generation</span>
+                        </div>
+                        <a href="phases/phase1.html" class="phase-link">Start Phase 1 →</a>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-number">2</div>
+                    <div class="phase-content">
+                        <h3>Transaction Systems</h3>
+                        <p>UTXO model, transaction validation, double-spend prevention</p>
+                        <div class="phase-topics">
+                            <span class="topic">UTXO</span>
+                            <span class="topic">Signatures</span>
+                            <span class="topic">Mempool</span>
+                        </div>
+                        <a href="phases/phase2.html" class="phase-link">Start Phase 2 →</a>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-number">3</div>
+                    <div class="phase-content">
+                        <h3>Block Structure</h3>
+                        <p>Block headers, merkle trees, proof-of-work mining</p>
+                        <div class="phase-topics">
+                            <span class="topic">Block Headers</span>
+                            <span class="topic">Merkle Trees</span>
+                            <span class="topic">Mining</span>
+                        </div>
+                        <a href="phases/phase3.html" class="phase-link">Start Phase 3 →</a>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-number">4</div>
+                    <div class="phase-content">
+                        <h3>Blockchain Logic</h3>
+                        <p>Consensus rules, chain validation, fork resolution</p>
+                        <div class="phase-topics">
+                            <span class="topic">Consensus</span>
+                            <span class="topic">Validation</span>
+                            <span class="topic">Forks</span>
+                        </div>
+                        <a href="phases/phase4.html" class="phase-link">Start Phase 4 →</a>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-number">5</div>
+                    <div class="phase-content">
+                        <h3>Mining Systems</h3>
+                        <p>Mining competition, difficulty adjustment, rewards</p>
+                        <div class="phase-topics">
+                            <span class="topic">Difficulty</span>
+                            <span class="topic">Rewards</span>
+                            <span class="topic">Competition</span>
+                        </div>
+                        <a href="phases/phase5.html" class="phase-link">Start Phase 5 →</a>
+                    </div>
+                </div>
+
+                <div class="phase">
+                    <div class="phase-number">6</div>
+                    <div class="phase-content">
+                        <h3>Complete System</h3>
+                        <p>CLI tools, network simulation, real-world usage</p>
+                        <div class="phase-topics">
+                            <span class="topic">CLI</span>
+                            <span class="topic">Networks</span>
+                            <span class="topic">Tools</span>
+                        </div>
+                        <a href="phases/phase6.html" class="phase-link">Start Phase 6 →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="download">
+        <div class="container">
+            <h2 class="section-title">Get the Complete System</h2>
+            <p class="section-subtitle">Download the full educational blockchain with CLI tools and source code</p>
+
+            <div class="download-options">
+                <div class="download-card primary">
+                    <div class="download-header">
+                        <i class="fab fa-github"></i>
+                        <h3>GitHub Repository</h3>
+                    </div>
+                    <div class="download-content">
+                        <p>Complete source code, documentation, and CLI tools</p>
+                        <ul>
+                            <li>Full blockchain implementation</li>
+                            <li>Professional CLI interface</li>
+                            <li>Comprehensive test suite</li>
+                            <li>Educational documentation</li>
+                        </ul>
+                        <a href="https://github.com/sampsonc/chsblock" class="btn btn-primary">
+                            <i class="fab fa-github"></i>
+                            View on GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <div class="download-card">
+                    <div class="download-header">
+                        <i class="fas fa-download"></i>
+                        <h3>Quick Install</h3>
+                    </div>
+                    <div class="download-content">
+                        <p>Get started in minutes with simple installation</p>
+                        <div class="code-block">
+                            <pre><code>git clone https://github.com/sampsonc/chsblock.git
+cd chsblock
+pip install -r requirements.txt
+python chsblock.py demo full-blockchain</code></pre>
+                        </div>
+                        <button class="btn btn-secondary" onclick="copyToClipboard(this)">
+                            <i class="fas fa-copy"></i>
+                            Copy Commands
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="system-requirements">
+                <h3>System Requirements</h3>
+                <div class="requirements-grid">
+                    <div class="requirement">
+                        <i class="fab fa-python"></i>
+                        <span>Python 3.9+</span>
+                    </div>
+                    <div class="requirement">
+                        <i class="fas fa-desktop"></i>
+                        <span>macOS, Linux, Windows</span>
+                    </div>
+                    <div class="requirement">
+                        <i class="fas fa-memory"></i>
+                        <span>256MB RAM</span>
+                    </div>
+                    <div class="requirement">
+                        <i class="fas fa-hdd"></i>
+                        <span>50MB Storage</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Educational Blockchain</h3>
+                    <p>Learn cryptocurrency and blockchain technology through hands-on experience with a complete implementation.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/sampsonc/chsblock" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Learning</h3>
+                    <ul>
+                        <li><a href="phases/phase1.html">Cryptography</a></li>
+                        <li><a href="phases/phase2.html">Transactions</a></li>
+                        <li><a href="phases/phase3.html">Blocks</a></li>
+                        <li><a href="phases/phase4.html">Consensus</a></li>
+                        <li><a href="phases/phase5.html">Mining</a></li>
+                        <li><a href="phases/phase6.html">Tools</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="simulator.html">Interactive Simulator</a></li>
+                        <li><a href="docs/">Documentation</a></li>
+                        <li><a href="assessments.html">Assessments</a></li>
+                        <li><a href="https://github.com/sampsonc/chsblock">Source Code</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>About</h3>
+                    <ul>
+                        <li><a href="#home">Project Overview</a></li>
+                        <li><a href="changelog.html">Changelog</a></li>
+                        <li><a href="license.html">License</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Educational Blockchain Project. Released under MIT License.</p>
+                <p>Designed for education, not production use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

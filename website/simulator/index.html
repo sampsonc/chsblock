@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Blockchain Simulator - Educational Blockchain</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="simulator.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="simulator-body">
+    <!-- Header -->
+    <header class="simulator-header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="../index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Home
+                </a>
+                <h1>
+                    <i class="fas fa-link"></i>
+                    Interactive Blockchain Simulator
+                </h1>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-secondary" id="reset-simulator">
+                    <i class="fas fa-refresh"></i>
+                    Reset
+                </button>
+                <button class="btn btn-primary" id="help-button">
+                    <i class="fas fa-question-circle"></i>
+                    Help
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Simulator Interface -->
+    <main class="simulator-main">
+        <!-- Sidebar Navigation -->
+        <nav class="simulator-sidebar">
+            <div class="sidebar-content">
+                <h3>Learning Modules</h3>
+                <div class="module-list">
+                    <div class="module-item active" data-module="wallet">
+                        <i class="fas fa-wallet"></i>
+                        <span>Digital Wallets</span>
+                        <div class="module-status completed">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    <div class="module-item" data-module="transactions">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Transactions</span>
+                        <div class="module-status">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                    </div>
+                    <div class="module-item" data-module="mining">
+                        <i class="fas fa-pickaxe"></i>
+                        <span>Mining</span>
+                        <div class="module-status">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                    </div>
+                    <div class="module-item" data-module="explorer">
+                        <i class="fas fa-search"></i>
+                        <span>Blockchain Explorer</span>
+                        <div class="module-status">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                    </div>
+                    <div class="module-item" data-module="network">
+                        <i class="fas fa-network-wired"></i>
+                        <span>Network Simulation</span>
+                        <div class="module-status">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <h4>Your Progress</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 20%"></div>
+                    </div>
+                    <p class="progress-text">1/5 modules completed</p>
+                    <div class="achievement-badges">
+                        <div class="badge earned" title="Created first wallet">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="badge" title="Send first transaction">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <div class="badge" title="Mine first block">
+                            <i class="fas fa-pickaxe"></i>
+                        </div>
+                        <div class="badge" title="Explore blockchain">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="badge" title="Complete all modules">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="simulator-content">
+            <!-- Module: Digital Wallets -->
+            <section class="module-section active" id="wallet-module">
+                <div class="module-header">
+                    <h2>Digital Wallets</h2>
+                    <p>Learn about cryptocurrency wallets, key generation, and address creation</p>
+                </div>
+
+                <div class="module-body">
+                    <div class="content-grid">
+                        <div class="content-panel">
+                            <h3>Create Your Wallet</h3>
+                            <div class="wallet-creator">
+                                <div class="input-group">
+                                    <label for="wallet-name">Wallet Name</label>
+                                    <input type="text" id="wallet-name" placeholder="e.g., Alice's Wallet" value="Alice">
+                                </div>
+                                <button class="btn btn-primary" id="create-wallet-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Generate Wallet
+                                </button>
+                            </div>
+
+                            <div class="wallet-display" id="wallet-display" style="display: none;">
+                                <div class="wallet-info">
+                                    <h4 class="wallet-name"></h4>
+                                    <div class="key-display">
+                                        <div class="key-item">
+                                            <label>Address:</label>
+                                            <div class="key-value address" data-tooltip="Your public address - safe to share">
+                                                <span class="key-text"></span>
+                                                <button class="copy-btn" onclick="copyToClipboard(this)">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="key-item">
+                                            <label>Public Key:</label>
+                                            <div class="key-value public-key" data-tooltip="Used to verify signatures">
+                                                <span class="key-text"></span>
+                                                <button class="copy-btn" onclick="copyToClipboard(this)">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="key-item">
+                                            <label>Private Key:</label>
+                                            <div class="key-value private-key" data-tooltip="Keep this secret! Controls your money">
+                                                <span class="key-text blurred" id="private-key-text"></span>
+                                                <button class="reveal-btn" onclick="togglePrivateKey()">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </div>
+                                            <div class="security-warning">
+                                                <i class="fas fa-exclamation-triangle"></i>
+                                                Never share your private key!
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-panel">
+                            <h3>Your Wallets</h3>
+                            <div class="wallet-list" id="wallet-list">
+                                <div class="empty-state">
+                                    <i class="fas fa-wallet"></i>
+                                    <p>No wallets created yet</p>
+                                    <small>Create your first wallet to get started</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="education-panel">
+                        <h3>💡 Understanding Digital Wallets</h3>
+                        <div class="education-content">
+                            <div class="concept-card">
+                                <h4>🔑 Public/Private Key Cryptography</h4>
+                                <p>Wallets use ECDSA (Elliptic Curve Digital Signature Algorithm) to generate a mathematically related pair of keys:</p>
+                                <ul>
+                                    <li><strong>Private Key:</strong> A secret 256-bit number that controls your money</li>
+                                    <li><strong>Public Key:</strong> Derived from private key, used for verification</li>
+                                    <li><strong>Address:</strong> Shortened version of public key for transactions</li>
+                                </ul>
+                            </div>
+                            <div class="concept-card">
+                                <h4>🛡️ Security Best Practices</h4>
+                                <ul>
+                                    <li>Never share your private key with anyone</li>
+                                    <li>Private key = full control of all money in wallet</li>
+                                    <li>Public key and address are safe to share</li>
+                                    <li>Losing private key = losing all money forever</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="module-completion">
+                            <button class="btn btn-primary" id="complete-wallet-module">
+                                Complete Module & Continue
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Module: Transactions -->
+            <section class="module-section" id="transactions-module">
+                <div class="module-header">
+                    <h2>Transactions</h2>
+                    <p>Learn how to send money using digital signatures and UTXO model</p>
+                </div>
+
+                <div class="module-body">
+                    <div class="content-grid">
+                        <div class="content-panel">
+                            <h3>Send Transaction</h3>
+                            <div class="transaction-form">
+                                <div class="input-group">
+                                    <label>From Wallet</label>
+                                    <select id="from-wallet">
+                                        <option value="">Select a wallet</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>To Address</label>
+                                    <input type="text" id="to-address" placeholder="Recipient address">
+                                    <button class="btn btn-small" onclick="fillRecipientAddress()">
+                                        Use Another Wallet
+                                    </button>
+                                </div>
+                                <div class="input-group">
+                                    <label>Amount (CHS coins)</label>
+                                    <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01">
+                                </div>
+                                <div class="input-group">
+                                    <label>Transaction Fee</label>
+                                    <input type="number" id="tx-fee" value="1" step="0.1" min="0.1">
+                                    <small>Higher fees get priority in mining</small>
+                                </div>
+                                <button class="btn btn-primary" id="create-transaction-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Create Transaction
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="content-panel">
+                            <h3>Transaction Pool</h3>
+                            <div class="mempool-display" id="mempool-display">
+                                <div class="empty-state">
+                                    <i class="fas fa-clock"></i>
+                                    <p>No pending transactions</p>
+                                    <small>Create a transaction to see it here</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="education-panel">
+                        <h3>💡 Understanding Transactions</h3>
+                        <div class="education-content">
+                            <div class="concept-card">
+                                <h4>💰 UTXO Model</h4>
+                                <p>Blockchain uses "Unspent Transaction Outputs" instead of account balances:</p>
+                                <ul>
+                                    <li>Your "balance" is actually a sum of unspent outputs</li>
+                                    <li>Each transaction input spends a previous output completely</li>
+                                    <li>Change is returned as a new output back to you</li>
+                                </ul>
+                            </div>
+                            <div class="concept-card">
+                                <h4>✍️ Digital Signatures</h4>
+                                <ul>
+                                    <li>Private key signs the transaction message</li>
+                                    <li>Public key verifies the signature</li>
+                                    <li>This proves you own the money being spent</li>
+                                    <li>No signature = no valid transaction</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Module: Mining -->
+            <section class="module-section" id="mining-module">
+                <div class="module-header">
+                    <h2>Mining & Proof of Work</h2>
+                    <p>Experience cryptocurrency mining and understand how consensus works</p>
+                </div>
+
+                <div class="module-body">
+                    <div class="content-grid">
+                        <div class="content-panel">
+                            <h3>Mining Control</h3>
+                            <div class="mining-controls">
+                                <div class="miner-setup">
+                                    <div class="input-group">
+                                        <label>Miner Name</label>
+                                        <input type="text" id="miner-name" value="Educational Miner">
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Mining Wallet</label>
+                                        <select id="mining-wallet">
+                                            <option value="">Select wallet for rewards</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Difficulty Level</label>
+                                        <select id="difficulty-level">
+                                            <option value="1">Easy (1 zero)</option>
+                                            <option value="2" selected>Medium (2 zeros)</option>
+                                            <option value="3">Hard (3 zeros)</option>
+                                            <option value="4">Very Hard (4 zeros)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="mining-status" id="mining-status">
+                                    <div class="status-display">
+                                        <div class="status-item">
+                                            <label>Status:</label>
+                                            <span class="status-value idle">Ready to Mine</span>
+                                        </div>
+                                        <div class="status-item">
+                                            <label>Hash Rate:</label>
+                                            <span class="status-value">0 H/s</span>
+                                        </div>
+                                        <div class="status-item">
+                                            <label>Attempts:</label>
+                                            <span class="status-value">0</span>
+                                        </div>
+                                        <div class="status-item">
+                                            <label>Target:</label>
+                                            <span class="status-value target-display">0000...</span>
+                                        </div>
+                                    </div>
+
+                                    <button class="btn btn-primary mining-btn" id="start-mining-btn">
+                                        <i class="fas fa-play"></i>
+                                        Start Mining
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-panel">
+                            <h3>Mining Visualization</h3>
+                            <div class="mining-visualization" id="mining-visualization">
+                                <div class="hash-attempts" id="hash-attempts">
+                                    <div class="attempt-header">
+                                        <span>Nonce</span>
+                                        <span>Hash Result</span>
+                                        <span>Status</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="education-panel">
+                        <h3>💡 Understanding Mining</h3>
+                        <div class="education-content">
+                            <div class="concept-card">
+                                <h4>🔨 Proof of Work</h4>
+                                <p>Mining is a lottery where miners compete to find a valid block hash:</p>
+                                <ul>
+                                    <li>Block hash must start with required number of zeros</li>
+                                    <li>Miners try different "nonce" values until they find a winner</li>
+                                    <li>First miner to find valid hash gets the block reward</li>
+                                    <li>Difficulty adjusts to maintain consistent block times</li>
+                                </ul>
+                            </div>
+                            <div class="concept-card">
+                                <h4>💰 Mining Economics</h4>
+                                <ul>
+                                    <li>Miners earn block rewards for securing the network</li>
+                                    <li>Transaction fees provide additional incentive</li>
+                                    <li>Mining cost (electricity) vs. reward determines profitability</li>
+                                    <li>Competition ensures network security</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Module: Blockchain Explorer -->
+            <section class="module-section" id="explorer-module">
+                <div class="module-header">
+                    <h2>Blockchain Explorer</h2>
+                    <p>Explore and analyze the complete blockchain history</p>
+                </div>
+
+                <div class="module-body">
+                    <div class="content-grid">
+                        <div class="content-panel">
+                            <h3>Blockchain Overview</h3>
+                            <div class="blockchain-stats" id="blockchain-stats">
+                                <div class="stat-grid">
+                                    <div class="stat-item">
+                                        <div class="stat-value">0</div>
+                                        <div class="stat-label">Total Blocks</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">0</div>
+                                        <div class="stat-label">Total Transactions</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">0 CHS</div>
+                                        <div class="stat-label">Total Supply</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">0</div>
+                                        <div class="stat-label">Active Addresses</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="search-section">
+                                <div class="input-group">
+                                    <label>Search Blockchain</label>
+                                    <div class="search-input">
+                                        <input type="text" id="search-input" placeholder="Block height, hash, or address">
+                                        <button class="btn btn-primary" id="search-btn">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-panel">
+                            <h3>Recent Blocks</h3>
+                            <div class="block-list" id="block-list">
+                                <div class="empty-state">
+                                    <i class="fas fa-cube"></i>
+                                    <p>No blocks mined yet</p>
+                                    <small>Mine your first block to see it here</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="education-panel">
+                        <h3>💡 Understanding Blockchain Structure</h3>
+                        <div class="education-content">
+                            <div class="concept-card">
+                                <h4>🔗 Chain of Blocks</h4>
+                                <p>Blockchain is an immutable chain of cryptographically linked blocks:</p>
+                                <ul>
+                                    <li>Each block contains a hash of the previous block</li>
+                                    <li>Changing any past data breaks the chain</li>
+                                    <li>All nodes can verify the entire history</li>
+                                    <li>Consensus emerges without central authority</li>
+                                </ul>
+                            </div>
+                            <div class="concept-card">
+                                <h4>🌳 Merkle Trees</h4>
+                                <ul>
+                                    <li>Efficiently summarize all transactions in a block</li>
+                                    <li>Allow verification without downloading full block</li>
+                                    <li>Any transaction change updates the merkle root</li>
+                                    <li>Provides scalable verification</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Module: Network Simulation -->
+            <section class="module-section" id="network-module">
+                <div class="module-header">
+                    <h2>Network Simulation</h2>
+                    <p>Understand how distributed consensus works across multiple nodes</p>
+                </div>
+
+                <div class="module-body">
+                    <div class="content-grid">
+                        <div class="content-panel">
+                            <h3>Network Nodes</h3>
+                            <div class="network-controls">
+                                <button class="btn btn-primary" id="add-node-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Add Node
+                                </button>
+                                <button class="btn btn-secondary" id="sync-network-btn">
+                                    <i class="fas fa-sync"></i>
+                                    Sync Network
+                                </button>
+                                <button class="btn btn-warning" id="create-fork-btn">
+                                    <i class="fas fa-code-branch"></i>
+                                    Create Fork
+                                </button>
+                            </div>
+
+                            <div class="network-visualization" id="network-visualization">
+                                <div class="network-node" data-node="0">
+                                    <div class="node-header">
+                                        <h4>Node 1</h4>
+                                        <div class="node-status online">Online</div>
+                                    </div>
+                                    <div class="node-stats">
+                                        <div>Blocks: 0</div>
+                                        <div>Hash: none</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-panel">
+                            <h3>Consensus Status</h3>
+                            <div class="consensus-display" id="consensus-display">
+                                <div class="consensus-item">
+                                    <label>Network Status:</label>
+                                    <span class="status-badge consensus">Consensus</span>
+                                </div>
+                                <div class="consensus-item">
+                                    <label>Active Nodes:</label>
+                                    <span>1</span>
+                                </div>
+                                <div class="consensus-item">
+                                    <label>Chain Height:</label>
+                                    <span>0</span>
+                                </div>
+                                <div class="consensus-item">
+                                    <label>Forks Detected:</label>
+                                    <span>0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="education-panel">
+                        <h3>💡 Understanding Distributed Consensus</h3>
+                        <div class="education-content">
+                            <div class="concept-card">
+                                <h4>🌐 Decentralized Network</h4>
+                                <p>Blockchain networks have no central authority:</p>
+                                <ul>
+                                    <li>All nodes maintain their own copy of the blockchain</li>
+                                    <li>Nodes communicate to stay synchronized</li>
+                                    <li>No single point of failure or control</li>
+                                    <li>Consensus emerges from majority agreement</li>
+                                </ul>
+                            </div>
+                            <div class="concept-card">
+                                <h4>🍴 Fork Resolution</h4>
+                                <ul>
+                                    <li>When nodes disagree, the network "forks"</li>
+                                    <li>Longest valid chain wins (Nakamoto consensus)</li>
+                                    <li>Nodes automatically adopt the longest chain</li>
+                                    <li>This resolves conflicts without central coordination</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="module-completion">
+                            <div class="completion-celebration">
+                                <h3>🎉 Congratulations!</h3>
+                                <p>You've completed all blockchain learning modules and understand:</p>
+                                <ul>
+                                    <li>✅ Digital wallets and cryptographic keys</li>
+                                    <li>✅ Transactions and the UTXO model</li>
+                                    <li>✅ Mining and proof-of-work consensus</li>
+                                    <li>✅ Blockchain structure and verification</li>
+                                    <li>✅ Distributed networks and consensus</li>
+                                </ul>
+                            </div>
+
+                            <div class="next-steps">
+                                <h4>Next Steps</h4>
+                                <div class="action-buttons">
+                                    <a href="https://github.com/sampsonc/chsblock" class="btn btn-primary">
+                                        <i class="fab fa-github"></i>
+                                        Download CLI Tools
+                                    </a>
+                                    <a href="../index.html" class="btn btn-secondary">
+                                        <i class="fas fa-home"></i>
+                                        Return to Home
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Help Modal -->
+    <div class="help-modal" id="help-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🎓 Simulator Help</h3>
+                <button class="modal-close" onclick="closeHelpModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="help-section">
+                    <h4>How to Use the Simulator</h4>
+                    <ol>
+                        <li><strong>Start with Wallets:</strong> Create digital wallets to store cryptocurrency</li>
+                        <li><strong>Send Transactions:</strong> Transfer money between wallets</li>
+                        <li><strong>Mine Blocks:</strong> Process transactions and earn rewards</li>
+                        <li><strong>Explore Blockchain:</strong> View the complete transaction history</li>
+                        <li><strong>Network Simulation:</strong> See how multiple nodes reach consensus</li>
+                    </ol>
+                </div>
+
+                <div class="help-section">
+                    <h4>Key Concepts</h4>
+                    <div class="concept-list">
+                        <div class="help-concept">
+                            <strong>Private Key:</strong> Secret number that controls your money - never share!
+                        </div>
+                        <div class="help-concept">
+                            <strong>Public Address:</strong> Safe to share, like an account number
+                        </div>
+                        <div class="help-concept">
+                            <strong>UTXO:</strong> Unspent Transaction Output - how blockchain tracks money
+                        </div>
+                        <div class="help-concept">
+                            <strong>Mining:</strong> Securing the network by finding valid block hashes
+                        </div>
+                        <div class="help-concept">
+                            <strong>Consensus:</strong> How all nodes agree on the blockchain state
+                        </div>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h4>Educational Tips</h4>
+                    <ul>
+                        <li>Complete modules in order for the best learning experience</li>
+                        <li>Experiment with different settings to see how they affect the network</li>
+                        <li>Click on technical terms for detailed explanations</li>
+                        <li>Try creating forks to understand consensus mechanisms</li>
+                        <li>Use the reset button to start fresh anytime</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../assets/js/main.js"></script>
+    <script src="simulator.js"></script>
+</body>
+</html>
